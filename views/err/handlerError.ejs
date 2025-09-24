@@ -1,0 +1,19 @@
+<%- include('../partials/header.ejs', { pageStyle: 'error' }) %>
+  <% const statusCode = typeof status !== 'undefined' ? status : (typeof code !== 'undefined' ? code : (res && res.statusCode ? res.statusCode : 500)); %>
+  <div class="error-card error-type-<%= statusCode %>">
+    <div class="error-visual">
+      <div class="orb">
+        <div class="orb-emoji"><%= statusCode === 404 ? '🔍' : (statusCode === 500 ? '🔥' : '⚠️') %></div>
+      </div>
+    </div>
+
+    <div class="error-content">
+      <p class="error-sub"><%= typeof message !== 'undefined' ? message : (statusCode === 404 ? 'صفحه مورد نظر یافت نشد' : 'خطایی در سرور رخ داده است. لطفاً بعداً تلاش کنید.') %></p>
+
+      <div class="error-actions">
+        <a href="/" class="btn-home">بازگشت به صفحه اصلی</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

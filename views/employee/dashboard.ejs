@@ -1,0 +1,143 @@
+<%- include('../partials/header.ejs', { pageStyle: 'dashboard' }) %>
+
+<div class="dashboard-container container">
+  <div class="dashboard-grid">
+    <aside class="dashboard-sidebar card">
+      <div class="profile">
+        <div class="avatar"> <i class="fas fa-user"></i> </div>
+        <div class="profile-info">
+          <h3><%= user ? user.username : 'کاربر' %></h3>
+          <p class="muted"><%= user && user.isAdmin ? 'مدیر سیستم' : 'کارمند' %></p>
+        </div>
+      </div>
+
+      <nav class="dashboard-nav">
+        <a href="#" class="nav-item active"><i class="fas fa-home"></i> داشبورد</a>
+        <a href="#" class="nav-item"><i class="fas fa-user"></i> پروفایل</a>
+        <a href="#" class="nav-item"><i class="fas fa-clipboard-list"></i> وظایف</a>
+        <a href="#" class="nav-item"><i class="fas fa-cog"></i> تنظیمات</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main">
+      <!-- Sections container -->
+      <section id="section-dashboard" class="section active">
+        <div class="page-header">
+          <h2>داشبورد</h2>
+          <p class="muted">نمای کلی سریع از وضعیت و اطلاعات شما</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat card">
+            <h4>پروژه‌ها</h4>
+            <p class="stat-value">12</p>
+          </div>
+
+          <div class="stat card">
+            <h4>وظایف فعال</h4>
+            <p class="stat-value">3</p>
+          </div>
+
+          <div class="stat card">
+            <h4>تعطیلات باقی‌مانده</h4>
+            <p class="stat-value">10</p>
+          </div>
+        </div>
+
+        <div class="card recent-activity">
+          <h3>فعالیت‌های اخیر</h3>
+          <table class="activity-table">
+            <thead>
+              <tr><th>زمان</th><th>رویداد</th><th>وضعیت</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>10:30</td><td>ایجاد تسک جدید</td><td>تکمیل‌شده</td></tr>
+              <tr><td>12:00</td><td>بارگذاری مدارک</td><td>در انتظار</td></tr>
+              <tr><td>14:15</td><td>به‌روزرسانی پروفایل</td><td>تکمیل‌شده</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="section-profile" class="section" style="display:none;">
+        <div class="card">
+          <h3>پروفایل کاربری</h3>
+          <div class="profile-details">
+            <div class="profile-item">
+              <strong>نام کاربری:</strong>
+              <span><%= user ? user.username : 'نامشخص' %></span>
+            </div>
+            <div class="profile-item">
+              <strong>ایمیل:</strong>
+              <span><%= user ? user.email : 'نامشخص' %></span>
+            </div>
+            <div class="profile-item">
+              <strong>شماره تلفن:</strong>
+              <span><%= user ? user.phoneNumber : 'نامشخص' %></span>
+            </div>
+            <div class="profile-item">
+              <strong>سن:</strong>
+              <span><%= user ? user.age : 'نامشخص' %> سال</span>
+            </div>
+            <div class="profile-item">
+              <strong>نقش:</strong>
+              <span><%= user && user.isAdmin ? 'مدیر سیستم' : 'کارمند' %></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-tasks" class="section" style="display:none;">
+        <div class="card">
+          <h3>وظایف</h3>
+          <ul>
+            <li>وظیفه 1 - زمان باقی‌مانده: 2 روز</li>
+            <li>وظیفه 2 - زمان باقی‌مانده: 5 روز</li>
+            <li>وظیفه 3 - زمان باقی‌مانده: 1 روز</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="section-settings" class="section" style="display:none;">
+        <div class="card">
+          <h3>تنظیمات</h3>
+          <p>تنظیمات مربوط به حساب کاربری و اعلان‌ها در اینجا قرار می‌گیرد.</p>
+        </div>
+      </section>
+
+      <script>
+        // Simple client-side tab switcher for dashboard sections
+        (function(){
+          const navItems = document.querySelectorAll('.dashboard-nav .nav-item');
+          const sections = {
+            'داشبورد': document.getElementById('section-dashboard'),
+            'پروفایل': document.getElementById('section-profile'),
+            'وظایف': document.getElementById('section-tasks'),
+            'تنظیمات': document.getElementById('section-settings')
+          };
+
+          navItems.forEach(item => {
+            item.addEventListener('click', function(e){
+              e.preventDefault();
+              // set active class
+              navItems.forEach(n => n.classList.remove('active'));
+              this.classList.add('active');
+
+              // hide all sections
+              Object.values(sections).forEach(s => { s.style.display = 'none'; });
+
+              // show selected
+              const text = this.textContent.trim();
+              const selected = sections[text];
+              if (selected) selected.style.display = '';
+            });
+          });
+        })();
+      </script>
+
+    </main>
+  </div>
+</div>
+
+</body>
+</html>

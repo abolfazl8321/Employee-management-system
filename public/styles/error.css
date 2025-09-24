@@ -1,0 +1,188 @@
+/* Error page styles - compatible with dark/light mode */
+:root{
+  --err-bg-light: linear-gradient(135deg,#fff 0%,#f7f8ff 100%);
+  --err-bg-dark: radial-gradient(circle at 10% 10%, #071018 0%, #041018 60%);
+  --card-bg-light: rgba(255,255,255,0.9);
+  --card-bg-dark: rgba(8,12,16,0.6);
+  --accent: #ff7a42;
+  --accent-2: #ffb37a;
+  --text: #22262a;
+  --text-light: #e6eef8;
+}
+
+html,body{
+  height:100%;
+}
+body{
+  margin:0;
+  font-family:var(--font-family, 'IrSans', Vazir, Tahoma, sans-serif);
+  direction:rtl;
+  background: var(--err-bg-light);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  animation: bgShift 8s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] body{
+  background: var(--err-bg-dark);
+  color:var(--text-light);
+}
+
+@keyframes bgShift{
+  from{ filter: hue-rotate(0deg); }
+  to{ filter: hue-rotate(6deg); }
+}
+
+.error-card{
+  width:min(920px, 92%);
+  display:flex;
+  gap:28px;
+  align-items:center;
+  padding:36px;
+  border-radius:14px;
+  background: var(--card-bg-light);
+  box-shadow:0 20px 60px rgba(15,20,40,0.12);
+  border:1px solid rgba(0,0,0,0.04);
+  transform: translateY(-6px);
+  animation: floatIn 0.6s ease both;
+}
+[data-theme="dark"] .error-card{
+  background: var(--card-bg-dark);
+  box-shadow:0 24px 80px rgba(2,6,23,0.6);
+  border:1px solid rgba(255,140,66,0.06);
+}
+
+@keyframes floatIn{
+  from { opacity:0; transform: translateY(10px) scale(0.995); }
+  to { opacity:1; transform: translateY(0) scale(1); }
+}
+
+.error-visual{
+  width:220px;
+  height:220px;
+  min-width:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.orb{
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent-2) 60%);
+  box-shadow:0 20px 50px rgba(255,120,65,0.18), inset 0 -6px 20px rgba(255,255,255,0.08);
+  position:relative;
+  overflow:hidden;
+  animation: orbFloat 6s ease-in-out infinite;
+}
+
+@keyframes orbFloat{
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+.orb::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+  mix-blend-mode: overlay;
+}
+
+.orb-emoji{
+  position:absolute;
+  font-size:56px;
+  transform: rotate(15deg) translateY(6px);
+}
+
+.error-content{
+  flex:1;
+}
+
+
+.error-sub{
+  color:var(--muted-color, #6b7280);
+  margin-bottom:18px;
+}
+
+.error-actions{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.btn-home{
+  padding:10px 18px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:600;
+  box-shadow:0 10px 30px rgba(255,120,65,0.12);
+}
+
+.btn-back{
+  padding:10px 18px;
+  background:transparent;
+  color:inherit;
+  border-radius:8px;
+  border:1px solid rgba(0,0,0,0.06);
+  text-decoration:none;
+}
+[data-theme="dark"] .btn-back{
+  border-color: rgba(255,140,66,0.12);
+}
+
+/* 404 (not found) - make it the same black+orange theme as 500 (per user request) */
+.error-card.error-type-404 .orb{
+  background: radial-gradient(circle at 30% 30%, #ffb07a 0%, #ff8a3b 60%);
+  box-shadow:0 18px 50px rgba(255,110,40,0.22), inset 0 -6px 18px rgba(0,0,0,0.18);
+}
+.error-card.error-type-404 .orb-emoji{ filter: drop-shadow(0 6px 16px rgba(255,100,30,0.12)); }
+.error-card.error-type-404 .error-title{ color:#7a2a00; }
+.error-card.error-type-404 .error-sub{ color:#8a3b10; }
+.error-card.error-type-404 .btn-home{ background: linear-gradient(90deg,#ffb07a,#ff8a3b); color:#2b0a00; box-shadow:0 10px 30px rgba(255,110,40,0.18); }
+
+/* Force darker card + orange accents for 404 as well */
+.error-card.error-type-404{
+  background: #0b0b0c !important;
+  color: #ffdcbf;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,90,20,0.08);
+}
+.error-card.error-type-404 .error-sub{ color: #ffcfb3; }
+.error-card.error-type-404 .btn-back{ border-color: rgba(255,140,66,0.16); color:#ffdcbf }
+
+/* 500 (server error) - warm theme */
+.error-card.error-type-500 .orb{
+  background: radial-gradient(circle at 30% 30%, #ffb07a 0%, #ff8a3b 60%);
+  box-shadow:0 18px 50px rgba(255,110,40,0.22), inset 0 -6px 18px rgba(0,0,0,0.18);
+}
+.error-card.error-type-500 .orb-emoji{ filter: drop-shadow(0 6px 16px rgba(255,100,30,0.12)); }
+.error-card.error-type-500 .error-title{ color:#7a2a00; }
+.error-card.error-type-500 .error-sub{ color:#8a3b10; }
+.error-card.error-type-500 .btn-home{ background: linear-gradient(90deg,#ffb07a,#ff8a3b); color:#2b0a00; box-shadow:0 10px 30px rgba(255,110,40,0.18); }
+
+/* Force darker card + orange accents for 500 regardless of global theme */
+.error-card.error-type-500{
+  background: #0b0b0c !important;
+  color: #ffdcbf;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,90,20,0.08);
+}
+.error-card.error-type-500 .error-sub{ color: #ffcfb3; }
+.error-card.error-type-500 .btn-back{ border-color: rgba(255,140,66,0.16); color:#ffdcbf }
+
+/* responsive */
+@media (max-width:720px){
+  .error-card{ flex-direction:column; align-items:center; padding:22px; }
+  .error-visual{ min-width:120px; width:120px; height:120px }
+  .orb{ width:100px; height:100px }
+  .orb-emoji{ font-size:36px }
+  .error-title{ font-size:20px }
+}

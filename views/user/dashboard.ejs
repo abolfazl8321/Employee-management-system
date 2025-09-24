@@ -1,0 +1,64 @@
+<%- include('../partials/header.ejs', { pageStyle: 'dashboard' }) %>
+
+<div class="dashboard-container container">
+  <div class="dashboard-grid">
+    <aside class="dashboard-sidebar card">
+      <div class="profile">
+        <div class="avatar"> <i class="fas fa-user"></i> </div>
+        <div class="profile-info">
+          <h3><%= user ? user.username : 'کاربر' %></h3>
+          <p class="muted"><%= user ? user.email : '' %></p>
+        </div>
+      </div>
+
+      <nav class="dashboard-nav">
+        <a href="#" class="nav-item active"><i class="fas fa-home"></i> داشبورد</a>
+        <a href="#" class="nav-item"><i class="fas fa-user"></i> پروفایل</a>
+        <a href="#" class="nav-item"><i class="fas fa-clipboard-list"></i> وظایف</a>
+        <a href="#" class="nav-item"><i class="fas fa-cog"></i> تنظیمات</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="page-header">
+        <h2>داشبورد</h2>
+        <p class="muted">نمای کلی سریع از وضعیت و اطلاعات شما</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat card">
+          <h4>پروژه‌ها</h4>
+          <p class="stat-value">12</p>
+        </div>
+
+        <div class="stat card">
+          <h4>وظایف فعال</h4>
+          <p class="stat-value">3</p>
+        </div>
+
+        <div class="stat card">
+          <h4>تعطیلات باقی‌مانده</h4>
+          <p class="stat-value">10</p>
+        </div>
+      </div>
+
+      <div class="card recent-activity">
+        <h3>فعالیت‌های اخیر</h3>
+        <table class="activity-table">
+          <thead>
+            <tr><th>زمان</th><th>رویداد</th><th>وضعیت</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>10:30</td><td>ایجاد تسک جدید</td><td>تکمیل‌شده</td></tr>
+            <tr><td>12:00</td><td>بارگذاری مدارک</td><td>در انتظار</td></tr>
+            <tr><td>14:15</td><td>به‌روزرسانی پروفایل</td><td>تکمیل‌شده</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+</body>
+</html>

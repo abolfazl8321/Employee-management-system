@@ -1,0 +1,275 @@
+<%- include('../partials/header.ejs', { pageStyle: 'register' }) %>
+
+<div class="register-container">
+    <div class="register-card">
+        <h1 class="register-title">
+            <i class="fas fa-user-plus"></i>
+            ثبت نام در سامانه
+        </h1>
+        <p class="register-subtitle">برای استفاده از سامانه مدیریت کارکنان ثبت نام کنید</p>
+        
+        <form action="/api/auth/register" method="POST" id="registerForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="username" class="form-label">
+                        <i class="fas fa-user"></i>
+                        نام کاربری
+                    </label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        class="form-input" 
+                        placeholder="نام کاربری خود را وارد کنید"
+                        required
+                        minlength="3"
+                        maxlength="50"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">
+                        <i class="fas fa-envelope"></i>
+                        ایمیل
+                    </label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-input" 
+                        placeholder="ایمیل خود را وارد کنید"
+                        required
+                    >
+                </div>
+            </div>
+            
+            <div class="form-group password-group">
+                <label for="password" class="form-label">
+                    <i class="fas fa-lock"></i>
+                    رمز عبور
+                </label>
+                <div class="password-wrapper">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        class="form-input" 
+                        placeholder="رمز عبور خود را وارد کنید"
+                        required
+                        minlength="8"
+                    >
+                    <button type="button" class="password-toggle" aria-label="نمایش/مخفی کردن رمز">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5C7 5 2.73 8.11 1 12C2.73 15.89 7 19 12 19C17 19 21.27 15.89 23 12C21.27 8.11 17 5 12 5Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phoneNumber" class="form-label">
+                        <i class="fas fa-phone"></i>
+                        شماره تلفن
+                    </label>
+                    <input 
+                        type="tel" 
+                        id="phoneNumber" 
+                        name="phoneNumber" 
+                        class="form-input" 
+                        placeholder="09123456789"
+                        pattern="[0-9]{11}"
+                        title="شماره تلفن باید 11 رقم باشد"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="age" class="form-label">
+                        <i class="fas fa-calendar"></i>
+                        سن
+                    </label>
+                    <input 
+                        type="number" 
+                        id="age" 
+                        name="age" 
+                        class="form-input" 
+                        placeholder="سن خود را وارد کنید"
+                        min="18"
+                        max="100"
+                    >
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="isAdmin" class="form-label">
+                    <i class="fas fa-user-shield"></i>
+                    نوع کاربر
+                </label>
+                <select id="isAdmin" name="isAdmin" class="form-select">
+                    <option value="false">کاربر عادی</option>
+                    <option value="true">مدیر سیستم</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <i class="fas fa-user-plus"></i>
+                ثبت نام
+            </button>
+        </form>
+        
+        <div class="login-link">
+            <p>قبلاً ثبت نام کرده‌اید؟ <a href="/api/auth/login">وارد شوید</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Form Validation and Enhancement
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    const submitBtn = document.getElementById('submitBtn');
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const phoneNumber = document.getElementById('phoneNumber').value.trim();
+    
+    // Basic validation
+    if (!username || !email || !password || !phoneNumber) {
+        e.preventDefault();
+        showAlert('لطفاً تمام فیلدهای ضروری را پر کنید', 'error');
+        return;
+    }
+    
+    // Username validation
+    if (username.length < 6) {
+        e.preventDefault();
+        showAlert('نام کاربری باید حداقل 6 کاراکتر باشد', 'error');
+        return;
+    }
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        e.preventDefault();
+        showAlert('لطفاً ایمیل معتبری وارد کنید', 'error');
+        return;
+    }
+    
+    // Password validation
+    if (password.length < 8) {
+        e.preventDefault();
+        showAlert('رمز عبور باید حداقل 8 کاراکتر باشد', 'error');
+        return;
+    }
+    
+    // Phone number validation (if provided)
+    if (phoneNumber && !/^09\d{9}$/.test(phoneNumber)) {
+        e.preventDefault();
+        showAlert('شماره تلفن باید با 09 شروع شده و 11 رقم باشد', 'error');
+        return;
+    }
+    
+    // Show loading state
+    submitBtn.classList.add('loading');
+    submitBtn.disabled = true;
+});
+
+// Show alert function
+function showAlert(message, type) {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `flash-message flash-${type}`;
+    alertDiv.innerHTML = `
+        <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'}"></i>
+        ${message}
+    `;
+    
+    const flashContainer = document.querySelector('.flash-messages');
+    flashContainer.appendChild(alertDiv);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        alertDiv.style.animation = 'slideOut 0.3s ease forwards';
+        setTimeout(() => {
+            alertDiv.remove();
+        }, 300);
+    }, 5000);
+}
+
+// Real-time validation feedback
+document.getElementById('username').addEventListener('input', function() {
+    const value = this.value.trim();
+    if (value.length > 0 && value.length < 3) {
+        this.style.borderColor = '#dc3545';
+    } else {
+        this.style.borderColor = '';
+    }
+});
+
+document.getElementById('email').addEventListener('input', function() {
+    const value = this.value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (value.length > 0 && !emailRegex.test(value)) {
+        this.style.borderColor = '#dc3545';
+    } else {
+        this.style.borderColor = '';
+    }
+});
+
+document.getElementById('password').addEventListener('input', function() {
+    const value = this.value;
+    if (value.length > 0 && value.length < 6) {
+        this.style.borderColor = '#dc3545';
+    } else {
+        this.style.borderColor = '';
+    }
+});
+
+document.getElementById('phoneNumber').addEventListener('input', function() {
+    const value = this.value.trim();
+    if (value.length > 0 && !/^09\d{9}$/.test(value)) {
+        this.style.borderColor = '#dc3545';
+    } else {
+        this.style.borderColor = '';
+    }
+});
+
+// Auto-format phone number
+document.getElementById('phoneNumber').addEventListener('input', function() {
+    let value = this.value.replace(/\D/g, ''); // Remove non-digits
+    if (value.length > 11) {
+        value = value.slice(0, 11);
+    }
+    this.value = value;
+});
+
+// Age validation
+document.getElementById('age').addEventListener('input', function() {
+    const value = parseInt(this.value);
+    if (value && (value < 18 || value > 100)) {
+        this.style.borderColor = '#dc3545';
+    } else {
+        this.style.borderColor = '';
+    }
+});
+
+// Password visibility toggle
+;(function() {
+    const toggle = document.querySelector('.password-toggle');
+    const input = document.getElementById('password');
+    if (!toggle || !input) return;
+
+    toggle.addEventListener('click', function() {
+        const isPassword = input.getAttribute('type') === 'password';
+        input.setAttribute('type', isPassword ? 'text' : 'password');
+        this.classList.toggle('visible', isPassword);
+    });
+})();
+</script>
+
+<style>
+/* Minimal styles for password toggle */
+.password-wrapper{position:relative}
+.password-toggle{position:absolute;left:12px;top:50%;transform:translateY(-50%);border:none;background:transparent;padding:6px;cursor:pointer;color:var(--muted-color)}
+.password-toggle.visible{color:var(--primary-color)}
+</style>
+</script>
+
+</body>
+</html>

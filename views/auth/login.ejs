@@ -1,0 +1,141 @@
+<%- include('../partials/header.ejs', { pageStyle: 'register' }) %>
+
+<div class="register-container">
+    <div class="register-card">
+        <h1 class="register-title">
+            <i class="fas fa-sign-in-alt"></i>
+            ورود به سامانه
+        </h1>
+        <p class="register-subtitle">برای استفاده از سامانه مدیریت کارکنان وارد شوید</p>
+        
+        <form action="/api/auth/login" method="POST" id="loginForm">
+            <div class="form-group">
+                <label for="email" class="form-label">
+                    <i class="fas fa-envelope"></i>
+                    ایمیل
+                </label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    class="form-input" 
+                    placeholder="ایمیل خود را وارد کنید"
+                    required
+                >
+            </div>
+            
+            <div class="form-group password-group">
+                <label for="password" class="form-label">
+                    <i class="fas fa-lock"></i>
+                    رمز عبور
+                </label>
+                <div class="password-wrapper">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        class="form-input" 
+                        placeholder="رمز عبور خود را وارد کنید"
+                        required
+                    >
+                    <button type="button" class="password-toggle" aria-label="نمایش/مخفی کردن رمز">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5C7 5 2.73 8.11 1 12C2.73 15.89 7 19 12 19C17 19 21.27 15.89 23 12C21.27 8.11 17 5 12 5Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <i class="fas fa-sign-in-alt"></i>
+                ورود
+            </button>
+        </form>
+        
+        <div class="login-link">
+            <p>هنوز ثبت نام نکرده‌اید؟ <a href="/api/auth/register">ثبت نام کنید</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Form Validation
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    const submitBtn = document.getElementById('submitBtn');
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    
+    // Basic validation
+    if (!email || !password) {
+        e.preventDefault();
+        showAlert('لطفاً تمام فیلدها را پر کنید', 'error');
+        return;
+    }
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        e.preventDefault();
+        showAlert('لطفاً ایمیل معتبری وارد کنید', 'error');
+        return;
+    }
+    
+    // Show loading state
+    submitBtn.classList.add('loading');
+    submitBtn.disabled = true;
+});
+
+// Show alert function
+function showAlert(message, type) {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `flash-message flash-${type}`;
+    alertDiv.innerHTML = `
+        <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'}"></i>
+        ${message}
+    `;
+    
+    const flashContainer = document.querySelector('.flash-messages');
+    flashContainer.appendChild(alertDiv);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        alertDiv.style.animation = 'slideOut 0.3s ease forwards';
+        setTimeout(() => {
+            alertDiv.remove();
+        }, 300);
+    }, 5000);
+}
+
+// Real-time validation feedback
+document.getElementById('email').addEventListener('input', function() {
+    const value = this.value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (value.length > 0 && !emailRegex.test(value)) {
+        this.style.borderColor = '#dc3545';
+    } else {
+        this.style.borderColor = '';
+    }
+});
+
+// Password visibility toggle
+;(function() {
+    const toggle = document.querySelector('.password-toggle');
+    const input = document.getElementById('password');
+    if (!toggle || !input) return;
+
+    toggle.addEventListener('click', function() {
+        const isPassword = input.getAttribute('type') === 'password';
+        input.setAttribute('type', isPassword ? 'text' : 'password');
+        this.classList.toggle('visible', isPassword);
+    });
+})();
+</script>
+
+<style>
+/* Minimal styles for password toggle */
+.password-wrapper{position:relative}
+.password-toggle{position:absolute;left:12px;top:50%;transform:translateY(-50%);border:none;background:transparent;padding:6px;cursor:pointer;color:var(--muted-color)}
+.password-toggle.visible{color:var(--primary-color)}
+</style>
+</script>
+
+</body>
+</html>
